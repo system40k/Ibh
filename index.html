@@ -155,6 +155,7 @@
             id="fullName"
             name="fullName"
             autocomplete="name"
+            maxlength="120"
             class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 focus:outline-none focus:border-black transition-colors placeholder:text-gray-400"
           />
           <p id="err-fullName" class="hidden text-xs text-red-600 mt-1.5"></p>
@@ -183,6 +184,7 @@
             id="nationality"
             name="nationality"
             autocomplete="country-name"
+            maxlength="80"
             class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 focus:outline-none focus:border-black transition-colors placeholder:text-gray-400"
           />
           <p id="err-nationality" class="hidden text-xs text-red-600 mt-1.5"></p>
@@ -196,6 +198,7 @@
             id="address"
             name="address"
             rows="2"
+            maxlength="500"
             placeholder="Street address, apartment/suite, city, region, postal code, country"
             autocomplete="street-address"
             class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 focus:outline-none focus:border-black transition-colors placeholder:text-gray-400 resize-y"
@@ -212,6 +215,7 @@
             id="phone"
             name="phone"
             autocomplete="tel"
+            maxlength="20"
             class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 focus:outline-none focus:border-black transition-colors placeholder:text-gray-400"
           />
           <p id="err-phone" class="hidden text-xs text-red-600 mt-1.5"></p>
@@ -226,6 +230,7 @@
             id="email"
             name="email"
             autocomplete="email"
+            maxlength="254"
             class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 focus:outline-none focus:border-black transition-colors placeholder:text-gray-400"
           />
           <p id="err-email" class="hidden text-xs text-red-600 mt-1.5"></p>
@@ -257,6 +262,7 @@
               id="idNumber"
               name="idNumber"
               autocomplete="off"
+              maxlength="30"
               class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 focus:outline-none focus:border-black transition-colors placeholder:text-gray-400"
             />
             <p id="err-idNumber" class="hidden text-xs text-red-600 mt-1.5"></p>
@@ -443,11 +449,27 @@
     </div>
   </div>
 
+  <div id="loading-modal" class="hidden fixed inset-0 z-[60] bg-black/70 flex items-center justify-center px-5" role="dialog" aria-modal="true" aria-labelledby="loading-title" aria-live="polite">
+    <div class="bg-white dark:bg-black text-black dark:text-white border border-black dark:border-white w-full max-w-md p-6 sm:p-8">
+      <p class="text-[10px] font-bold tracking-[0.2em] uppercase text-muted dark:text-neutral-400 mb-2">Protocol ID-2026-RUS</p>
+      <h2 id="loading-title" class="font-display text-xl font-bold uppercase tracking-tight mb-6">Processing Dossier</h2>
+      <div class="h-1 bg-line dark:bg-neutral-800 mb-6 overflow-hidden">
+        <div id="loading-bar" class="h-full bg-black dark:bg-white transition-[width] duration-500" style="width: 0%"></div>
+      </div>
+      <ul class="space-y-3 text-xs font-semibold uppercase tracking-[0.12em]">
+        <li data-step>Checking identity fields</li>
+        <li data-step>Uploading verification documents</li>
+        <li data-step>Logging KYC dossier</li>
+      </ul>
+    </div>
+  </div>
+
   <script>
     const PORTAL_BASE_URL = "https://bigihit-portal.onrender.com";
     const MAX_FILE_BYTES = 8 * 1024 * 1024;
     const MAX_TOTAL_UPLOAD_BYTES = 7.5 * 1024 * 1024;
     const ALLOWED_TYPES = ["image/jpeg", "image/png", "application/pdf"];
+    const SUBMIT_TIMEOUT_MS = 30 * 1000;
     const FORM_FIELD_IDS = ["fullName", "dob", "nationality", "address", "phone", "email", "idType", "idNumber", "idExpiry", "confirmRef", "idDoc", "addressDoc"];
 
     function toggleTheme() {
@@ -480,6 +502,34 @@
 
     bindFilePreview("idDoc", "preview-idDoc");
     bindFilePreview("addressDoc", "preview-addressDoc");
+
+    function runLoadingSimulation(durationMs) {
+      const modal = document.getElementById("loading-modal");
+      const bar = document.getElementById("loading-bar");
+      const items = Array.from(modal.querySelectorAll("[data-step]"));
+      let step = 0;
+
+      const render = () => {
+        items.forEach((el, idx) => {
+          el.style.opacity = idx <= step ? "1" : "0.35";
+        });
+        bar.style.width = `${((step + 1) / items.length) * 100}%`;
+      };
+
+      modal.classList.remove("hidden");
+      render();
+      const interval = setInterval(() => {
+        if (step < items.length - 1) {
+          step += 1;
+          render();
+        }
+      }, durationMs / items.length);
+
+      return () => {
+        clearInterval(interval);
+        modal.classList.add("hidden");
+      };
+    }
 
     function setError(fieldId, msg) {
       const el = document.getElementById(`err-${fieldId}`);
@@ -585,28 +635,47 @@
       }
 
       const submitBtn = document.getElementById("submit-btn");
+      const restoreSubmit = () => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit KYC & Proceed →";
+      };
+      let stopLoading = () => {};
       submitBtn.disabled = true;
       submitBtn.textContent = "Submitting KYC dossier...";
 
-      const kycRef = generateKycRef();
-      const timestamp = new Date().toISOString();
-      document.getElementById("kycRef").value = kycRef;
-      document.getElementById("submittedAt").value = timestamp;
-
+      let kycRef;
+      let timestamp;
       try {
-        const response = await fetch("/", {
-          method: "POST",
-          body: new FormData(form),
-        });
-        if (!response.ok) throw new Error(`Submission failed with status ${response.status}`);
+        kycRef = generateKycRef();
+        timestamp = new Date().toISOString();
+        document.getElementById("kycRef").value = kycRef;
+        document.getElementById("submittedAt").value = timestamp;
+
+        stopLoading = runLoadingSimulation(3000);
+        const minimumDisplay = new Promise((resolve) => setTimeout(resolve, 3000));
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
+        try {
+          const response = await fetch("/", {
+            method: "POST",
+            body: new FormData(form),
+            signal: controller.signal,
+          });
+          if (!response.ok) throw new Error(`Submission failed with status ${response.status}`);
+          await minimumDisplay;
+        } finally {
+          clearTimeout(timeoutId);
+        }
       } catch (err) {
+        stopLoading();
         console.error(err);
         setBanner("form-submit-error", "We could not submit your dossier. Check your connection and try again.");
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Submit KYC & Proceed →";
+        restoreSubmit();
         return;
       }
 
+      stopLoading();
       setBadge(BADGE_DONE_HTML, BADGE_DONE_CLASS);
 
       const targetUrl = `${PORTAL_BASE_URL}?kycRef=${encodeURIComponent(kycRef)}`;
@@ -620,8 +689,7 @@
       document.getElementById("confirmation-section").classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
 
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Submit KYC & Proceed →";
+      restoreSubmit();
     });
 
     function resetForm() {
