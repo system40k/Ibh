@@ -463,6 +463,7 @@
     const MAX_FILE_BYTES = 8 * 1024 * 1024;
     const MAX_TOTAL_UPLOAD_BYTES = 7.5 * 1024 * 1024;
     const ALLOWED_TYPES = ["image/jpeg", "image/png", "application/pdf"];
+    const SUBMIT_TIMEOUT_MS = 30 * 1000;
     const FORM_FIELD_IDS = ["fullName", "dob", "nationality", "address", "phone", "email", "idType", "idNumber", "idExpiry", "confirmRef", "idDoc", "addressDoc"];
 
     function toggleTheme() {
@@ -628,30 +629,43 @@
       }
 
       const submitBtn = document.getElementById("submit-btn");
+      const restoreSubmit = () => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit KYC & Proceed →";
+      };
+      let stopLoading = () => {};
       submitBtn.disabled = true;
       submitBtn.textContent = "Submitting KYC dossier...";
 
-      const kycRef = generateKycRef();
-      const timestamp = new Date().toISOString();
-      document.getElementById("kycRef").value = kycRef;
-      document.getElementById("submittedAt").value = timestamp;
-
-      const stopLoading = runLoadingSimulation(3000);
-      const minimumDisplay = new Promise((resolve) => setTimeout(resolve, 3000));
-
+      let kycRef;
+      let timestamp;
       try {
-        const response = await fetch("/", {
-          method: "POST",
-          body: new FormData(form),
-        });
-        if (!response.ok) throw new Error(`Submission failed with status ${response.status}`);
-        await minimumDisplay;
+        kycRef = generateKycRef();
+        timestamp = new Date().toISOString();
+        document.getElementById("kycRef").value = kycRef;
+        document.getElementById("submittedAt").value = timestamp;
+
+        stopLoading = runLoadingSimulation(3000);
+        const minimumDisplay = new Promise((resolve) => setTimeout(resolve, 3000));
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
+        try {
+          const response = await fetch("/", {
+            method: "POST",
+            body: new FormData(form),
+            signal: controller.signal,
+          });
+          if (!response.ok) throw new Error(`Submission failed with status ${response.status}`);
+          await minimumDisplay;
+        } finally {
+          clearTimeout(timeoutId);
+        }
       } catch (err) {
         stopLoading();
         console.error(err);
         setBanner("form-submit-error", "We could not submit your dossier. Check your connection and try again.");
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Submit KYC & Proceed →";
+        restoreSubmit();
         return;
       }
 
@@ -669,8 +683,7 @@
       document.getElementById("confirmation-section").classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
 
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Submit KYC & Proceed →";
+      restoreSubmit();
     });
 
     function resetForm() {
