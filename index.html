@@ -3,7 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bigihit Secured Management Team — Consignee KYC & Ownership Claim</title>
+  <title>BigHit Secured Management — Consignee KYC &amp; Ownership Claim</title>
+  <meta name="description" content="Consignee KYC and ownership claim for consignment MNF-2026-1222-003 / Seal SEAL-88419-NX. Submit your identity dossier and proceed to biometric verification within the 72-hour window." />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta property="og:title" content="BigHit Secured Management — Ownership Verification" />
+  <meta property="og:description" content="Complete the identity dossier to unlock biometric verification for consignment MNF-2026-1222-003." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23fff'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("theme");
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.classList.toggle("dark", dark);
+      document.documentElement.lang = localStorage.getItem("lang") || "ENG";
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,6 +31,7 @@
           fontFamily: {
             sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Arial', 'sans-serif'],
             display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
           },
           colors: {
             ink: '#000000',
@@ -28,6 +44,17 @@
       }
     };
   </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { -webkit-text-size-adjust: 100%; }
+    input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; }
+    .dark input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); }
+    [aria-invalid="true"] { border-bottom-color: #dc2626 !important; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    @media print {
+      header, #cookie-banner, #nav-drawer, #loading-modal, #submit-btn, .no-print { display: none !important; }
+    }
+  </style>
 </head>
 <body class="bg-white dark:bg-black text-black dark:text-white font-sans min-h-screen flex flex-col antialiased transition-colors duration-200 selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
 
@@ -37,20 +64,19 @@
         <span class="inline-block w-2 h-2 bg-black dark:bg-white"></span>
         <div>
           <h1 class="font-display text-base sm:text-lg font-bold tracking-[0.18em] uppercase leading-none">BIGHIT SECURED</h1>
-          <p class="text-[10px] tracking-[0.2em] uppercase text-muted dark:text-neutral-400 mt-1 hidden sm:block">Consignee KYC &amp; Ownership Claim &bull; ID-2026-RUS</p>
+          <p data-i18n="header.subtitle" class="text-[10px] tracking-[0.2em] uppercase text-muted dark:text-neutral-400 mt-1 hidden sm:block">Consignee KYC &amp; Ownership Claim &bull; ID-2026-RUS</p>
         </div>
       </div>
 
       <div class="flex items-center gap-3 sm:gap-4">
         <div id="status-badge" class="hidden md:inline-flex items-center gap-2 border border-black dark:border-white px-3 py-1 text-[10px] font-bold tracking-[0.18em] uppercase whitespace-nowrap">
           <span class="w-1.5 h-1.5 rounded-full bg-black dark:bg-white animate-pulse"></span>
-          STEP 01 / 02 &bull; PENDING
+          <span id="status-badge-text" data-i18n="badge.pending">STEP 01 / 02 &bull; PENDING</span>
         </div>
 
         <button
           type="button"
           id="theme-toggle"
-          onclick="toggleTheme()"
           class="text-[10px] font-bold tracking-[0.18em] uppercase border border-line dark:border-neutral-700 px-2.5 py-1.5 hover:border-black dark:hover:border-white transition-colors"
           aria-label="Toggle dark mode"
         >
@@ -61,12 +87,12 @@
           <select
             id="lang-select"
             aria-label="Select language"
-            class="appearance-none bg-transparent text-[10px] font-bold tracking-[0.18em] uppercase border border-line dark:border-neutral-700 pl-2.5 pr-6 py-1.5 cursor-pointer hover:border-black dark:hover:border-white focus:outline-none"
+            class="appearance-none bg-white dark:bg-black text-black dark:text-white text-[10px] font-bold tracking-[0.18em] uppercase border border-line dark:border-neutral-700 pl-2.5 pr-6 py-1.5 cursor-pointer hover:border-black dark:hover:border-white focus:outline-none"
           >
-            <option value="ENG" class="bg-white dark:bg-black text-black dark:text-white">ENG</option>
-            <option value="KOR" class="bg-white dark:bg-black text-black dark:text-white">KOR</option>
-            <option value="JPN" class="bg-white dark:bg-black text-black dark:text-white">JPN</option>
-            <option value="CHN" class="bg-white dark:bg-black text-black dark:text-white">CHN</option>
+            <option value="ENG">ENG</option>
+            <option value="KOR">KOR</option>
+            <option value="JPN">JPN</option>
+            <option value="CHN">CHN</option>
           </select>
           <span class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[8px]">&#9662;</span>
         </div>
@@ -74,60 +100,72 @@
         <button
           type="button"
           id="menu-toggle"
-          onclick="toggleMenu()"
+          aria-expanded="false"
+          aria-controls="nav-drawer"
           class="text-[10px] font-bold tracking-[0.18em] uppercase px-2 py-1.5 hover:opacity-60 transition-opacity"
         >
-          MENU
+          <span data-i18n="menu.open">MENU</span>
         </button>
       </div>
     </div>
   </header>
 
-  <div id="nav-drawer" class="fixed inset-0 z-40 hidden bg-white dark:bg-black pt-24 px-6 sm:px-12 overflow-y-auto transition-colors">
+  <div id="nav-drawer" class="fixed inset-0 z-40 hidden bg-white dark:bg-black pt-24 px-6 sm:px-12 overflow-y-auto transition-colors" role="dialog" aria-modal="true" aria-label="Navigation">
     <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
       <nav class="space-y-6">
-        <p class="text-[10px] font-bold tracking-[0.22em] uppercase text-muted dark:text-neutral-500">Navigation</p>
+        <p data-i18n="nav.title" class="text-[10px] font-bold tracking-[0.22em] uppercase text-muted dark:text-neutral-500">Navigation</p>
         <ul class="space-y-4 font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight">
-          <li><a href="#kyc-form-section" onclick="toggleMenu()" class="hover:opacity-50 transition-opacity">01 / Ownership Claim</a></li>
-          <li><a href="https://bigihit-portal.onrender.com" class="hover:opacity-50 transition-opacity">02 / Verification Portal</a></li>
-          <li><a href="#footer-section" onclick="toggleMenu()" class="hover:opacity-50 transition-opacity">03 / Legal &amp; Policies</a></li>
+          <li><a href="#kyc-form-section" data-close-menu class="hover:opacity-50 transition-opacity" data-i18n="nav.claim">01 / Ownership Claim</a></li>
+          <li><a href="#acknowledgment-section" data-close-menu class="hover:opacity-50 transition-opacity" data-i18n="nav.schedule">02 / Authorized Deliverables</a></li>
+          <li><a href="https://bigihit-portal.onrender.com" class="hover:opacity-50 transition-opacity" data-i18n="nav.portal">03 / Verification Portal</a></li>
+          <li><a href="#footer-section" data-close-menu class="hover:opacity-50 transition-opacity" data-i18n="nav.policies">04 / Legal &amp; Policies</a></li>
         </ul>
       </nav>
       <div class="border-t md:border-t-0 md:border-l border-line dark:border-neutral-800 pt-8 md:pt-0 md:pl-12 space-y-6">
-        <p class="text-[10px] font-bold tracking-[0.22em] uppercase text-muted dark:text-neutral-500">Active Protocol</p>
+        <p data-i18n="nav.protocol" class="text-[10px] font-bold tracking-[0.22em] uppercase text-muted dark:text-neutral-500">Active Protocol</p>
         <div class="space-y-2 text-sm">
           <div class="flex justify-between border-b border-line dark:border-neutral-800 py-2">
-            <span class="text-muted dark:text-neutral-400">Protocol</span>
+            <span data-i18n="nav.protocolId" class="text-muted dark:text-neutral-400">Protocol</span>
             <span class="font-mono font-semibold">ID-2026-RUS</span>
           </div>
           <div class="flex justify-between border-b border-line dark:border-neutral-800 py-2">
-            <span class="text-muted dark:text-neutral-400">Manifest</span>
+            <span data-i18n="nav.manifest" class="text-muted dark:text-neutral-400">Manifest</span>
             <span class="font-mono font-semibold">MNF-2026-1222-003</span>
           </div>
           <div class="flex justify-between border-b border-line dark:border-neutral-800 py-2">
-            <span class="text-muted dark:text-neutral-400">Seal</span>
+            <span data-i18n="nav.seal" class="text-muted dark:text-neutral-400">Seal</span>
             <span class="font-mono font-semibold">SEAL-88419-NX</span>
+          </div>
+          <div class="flex justify-between border-b border-line dark:border-neutral-800 py-2">
+            <span data-i18n="nav.window" class="text-muted dark:text-neutral-400">Window</span>
+            <span class="font-mono font-semibold">72 H</span>
           </div>
         </div>
       </div>
     </div>
   </div>
 
+  <noscript>
+    <div class="bg-black text-white text-xs px-5 sm:px-8 py-3">
+      JavaScript is disabled. The form will still submit, but document upload, validation and the verification reference will be limited.
+    </div>
+  </noscript>
+
   <main class="max-w-5xl w-full mx-auto px-5 sm:px-8 py-12 sm:py-16 flex-1">
 
     <div class="mb-10 sm:mb-12 border-b border-black dark:border-white pb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
       <div>
-        <p class="text-[11px] font-semibold tracking-[0.22em] uppercase text-muted dark:text-neutral-400 mb-2">Protocol ID-2026-RUS</p>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight uppercase">Ownership Verification</h2>
+        <p data-i18n="page.kicker" class="text-[11px] font-semibold tracking-[0.22em] uppercase text-muted dark:text-neutral-400 mb-2">Protocol ID-2026-RUS</p>
+        <h2 data-i18n="page.title" class="font-display text-3xl sm:text-4xl font-bold tracking-tight uppercase">Ownership Verification</h2>
       </div>
-      <p class="text-xs sm:text-sm text-muted dark:text-neutral-400 max-w-sm leading-relaxed">
-        Complete the required identity dossier below to unlock biometric verification on the portal.
+      <p data-i18n="page.lead" class="text-xs sm:text-sm text-muted dark:text-neutral-400 max-w-sm leading-relaxed">
+        Complete the required identity dossier below to unlock biometric verification on the portal. The verification window closes 72 hours after delivery notification.
       </p>
     </div>
 
-    <section id="kyc-form-section" class="bg-transparent">
-      <div id="form-error-banner" class="hidden mb-8 border border-red-600 text-red-600 text-xs font-semibold px-4 py-3"></div>
-      <div id="form-submit-error" class="hidden mb-8 border border-red-600 text-red-600 text-xs font-semibold px-4 py-3"></div>
+    <section id="kyc-form-section">
+      <div id="form-error-banner" role="alert" class="hidden mb-8 border border-red-600 text-red-600 text-xs font-semibold px-4 py-3"></div>
+      <div id="form-submit-error" role="alert" class="hidden mb-8 border border-red-600 text-red-600 text-xs font-semibold px-4 py-3"></div>
 
       <form
         id="kyc-form"
@@ -147,144 +185,163 @@
         </p>
 
         <div>
-          <label for="fullName" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-black mb-2">
-            01. Full Legal Name <span class="text-red-600">*</span>
+          <label for="fullName" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-black dark:text-white mb-2">
+            <span data-i18n="h1">01. Full Legal Name</span> <span class="text-red-600">*</span>
           </label>
           <input
             type="text"
             id="fullName"
             name="fullName"
             autocomplete="name"
+            aria-required="true"
+            aria-describedby="err-fullName"
             maxlength="120"
-            class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 focus:outline-none focus:border-black transition-colors placeholder:text-gray-400"
+            class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 dark:border-neutral-700 focus:outline-none focus:border-black dark:focus:border-white transition-colors placeholder:text-gray-400 dark:placeholder:text-neutral-600"
           />
-          <p id="err-fullName" class="hidden text-xs text-red-600 mt-1.5"></p>
+          <p id="err-fullName" role="alert" class="hidden text-xs text-red-600 mt-1.5"></p>
         </div>
 
         <div>
-          <label for="dob" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-black mb-2">
-            02. Date of Birth <span class="text-red-600">*</span>
+          <label for="dob" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-black dark:text-white mb-2">
+            <span data-i18n="h2">02. Date of Birth</span> <span class="text-red-600">*</span>
           </label>
           <input
             type="date"
             id="dob"
             name="dob"
             autocomplete="bday"
-            class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 focus:outline-none focus:border-black transition-colors"
+            aria-required="true"
+            aria-describedby="err-dob"
+            class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 dark:border-neutral-700 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
           />
-          <p id="err-dob" class="hidden text-xs text-red-600 mt-1.5"></p>
+          <p id="err-dob" role="alert" class="hidden text-xs text-red-600 mt-1.5"></p>
         </div>
 
         <div>
-          <label for="nationality" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-black mb-2">
-            03. Nationality / Country of Residence <span class="text-red-600">*</span>
+          <label for="nationality" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-black dark:text-white mb-2">
+            <span data-i18n="h3">03. Nationality / Country of Residence</span> <span class="text-red-600">*</span>
           </label>
           <input
             type="text"
             id="nationality"
             name="nationality"
             autocomplete="country-name"
+            aria-required="true"
+            aria-describedby="err-nationality"
             maxlength="80"
-            class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 focus:outline-none focus:border-black transition-colors placeholder:text-gray-400"
+            class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 dark:border-neutral-700 focus:outline-none focus:border-black dark:focus:border-white transition-colors placeholder:text-gray-400 dark:placeholder:text-neutral-600"
           />
-          <p id="err-nationality" class="hidden text-xs text-red-600 mt-1.5"></p>
+          <p id="err-nationality" role="alert" class="hidden text-xs text-red-600 mt-1.5"></p>
         </div>
 
         <div>
-          <label for="address" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-black mb-2">
-            04. Full Residential Delivery Address (with postal code) <span class="text-red-600">*</span>
+          <label for="address" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-black dark:text-white mb-2">
+            <span data-i18n="h4">04. Full Residential Delivery Address (with postal code)</span> <span class="text-red-600">*</span>
           </label>
           <textarea
             id="address"
             name="address"
             rows="2"
             maxlength="500"
+            aria-required="true"
+            aria-describedby="err-address"
+            data-i18n-ph="ph.address"
             placeholder="Street address, apartment/suite, city, region, postal code, country"
             autocomplete="street-address"
-            class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 focus:outline-none focus:border-black transition-colors placeholder:text-gray-400 resize-y"
+            class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 dark:border-neutral-700 focus:outline-none focus:border-black dark:focus:border-white transition-colors placeholder:text-gray-400 dark:placeholder:text-neutral-600 resize-y"
           ></textarea>
-          <p id="err-address" class="hidden text-xs text-red-600 mt-1.5"></p>
+          <p id="err-address" role="alert" class="hidden text-xs text-red-600 mt-1.5"></p>
         </div>
 
         <div>
-          <label for="phone" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-black mb-2">
-            05. Active Phone Number <span class="text-red-600">*</span>
+          <label for="phone" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-black dark:text-white mb-2">
+            <span data-i18n="h5">05. Active Phone Number</span> <span class="text-red-600">*</span>
           </label>
           <input
             type="tel"
             id="phone"
             name="phone"
             autocomplete="tel"
+            aria-required="true"
+            aria-describedby="err-phone"
             maxlength="20"
-            class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 focus:outline-none focus:border-black transition-colors placeholder:text-gray-400"
+            class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 dark:border-neutral-700 focus:outline-none focus:border-black dark:focus:border-white transition-colors placeholder:text-gray-400 dark:placeholder:text-neutral-600"
           />
-          <p id="err-phone" class="hidden text-xs text-red-600 mt-1.5"></p>
+          <p id="err-phone" role="alert" class="hidden text-xs text-red-600 mt-1.5"></p>
         </div>
 
         <div>
-          <label for="email" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-black mb-2">
-            06. Email Address <span class="text-red-600">*</span>
+          <label for="email" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-black dark:text-white mb-2">
+            <span data-i18n="h6">06. Email Address</span> <span class="text-red-600">*</span>
           </label>
           <input
             type="email"
             id="email"
             name="email"
             autocomplete="email"
+            aria-required="true"
+            aria-describedby="err-email"
             maxlength="254"
-            class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 focus:outline-none focus:border-black transition-colors placeholder:text-gray-400"
+            class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 dark:border-neutral-700 focus:outline-none focus:border-black dark:focus:border-white transition-colors placeholder:text-gray-400 dark:placeholder:text-neutral-600"
           />
-          <p id="err-email" class="hidden text-xs text-red-600 mt-1.5"></p>
+          <p id="err-email" role="alert" class="hidden text-xs text-red-600 mt-1.5"></p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div>
-            <label for="idType" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-black mb-2">
-              07. Government ID Type <span class="text-red-600">*</span>
+            <label for="idType" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-black dark:text-white mb-2">
+              <span data-i18n="h7">07. Government ID Type</span> <span class="text-red-600">*</span>
             </label>
             <select
               id="idType"
               name="idType"
-              class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 focus:outline-none focus:border-black transition-colors"
+              aria-required="true"
+              aria-describedby="err-idType"
+              class="w-full px-0 py-2.5 text-sm bg-white dark:bg-black text-black dark:text-white border-0 border-b border-gray-300 dark:border-neutral-700 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
             >
-              <option value="">Select ID type</option>
-              <option value="Passport">Passport</option>
-              <option value="National ID Card">National ID Card</option>
-              <option value="Driver's License">Driver's License</option>
+              <option value="" data-i18n="opt.selectId">Select ID type</option>
+              <option value="Passport" data-i18n="opt.passport">Passport</option>
+              <option value="National ID Card" data-i18n="opt.nationalId">National ID Card</option>
+              <option value="Driver's License" data-i18n="opt.license">Driver's License</option>
             </select>
-            <p id="err-idType" class="hidden text-xs text-red-600 mt-1.5"></p>
+            <p id="err-idType" role="alert" class="hidden text-xs text-red-600 mt-1.5"></p>
           </div>
           <div>
-            <label for="idNumber" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-black mb-2">
-              ID Number <span class="text-red-600">*</span>
+            <label for="idNumber" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-black dark:text-white mb-2">
+              <span data-i18n="h7b">ID Number</span> <span class="text-red-600">*</span>
             </label>
             <input
               type="text"
               id="idNumber"
               name="idNumber"
               autocomplete="off"
+              aria-required="true"
+              aria-describedby="err-idNumber"
               maxlength="30"
-              class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 focus:outline-none focus:border-black transition-colors placeholder:text-gray-400"
+              class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 dark:border-neutral-700 focus:outline-none focus:border-black dark:focus:border-white transition-colors placeholder:text-gray-400 dark:placeholder:text-neutral-600"
             />
-            <p id="err-idNumber" class="hidden text-xs text-red-600 mt-1.5"></p>
+            <p id="err-idNumber" role="alert" class="hidden text-xs text-red-600 mt-1.5"></p>
           </div>
         </div>
 
         <div>
-          <label for="idExpiry" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-black mb-2">
-            08. ID Expiration Date <span class="text-red-600">*</span>
+          <label for="idExpiry" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-black dark:text-white mb-2">
+            <span data-i18n="h8">08. ID Expiration Date</span> <span class="text-red-600">*</span>
           </label>
           <input
             type="date"
             id="idExpiry"
             name="idExpiry"
-            class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 focus:outline-none focus:border-black transition-colors"
+            aria-required="true"
+            aria-describedby="err-idExpiry"
+            class="w-full px-0 py-2.5 text-sm bg-transparent border-0 border-b border-gray-300 dark:border-neutral-700 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
           />
-          <p id="err-idExpiry" class="hidden text-xs text-red-600 mt-1.5"></p>
+          <p id="err-idExpiry" role="alert" class="hidden text-xs text-red-600 mt-1.5"></p>
         </div>
 
-        <div class="bg-surface border border-line p-5 sm:p-6">
-          <label for="consignmentRef" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-black mb-2">
-            09. Confirmation of Consignment Reference
+        <div class="bg-surface dark:bg-neutral-950 border border-line dark:border-neutral-800 p-5 sm:p-6">
+          <label for="consignmentRef" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-black dark:text-white mb-2">
+            <span data-i18n="h9">09. Confirmation of Consignment Reference</span>
           </label>
           <input
             type="text"
@@ -292,7 +349,7 @@
             name="consignmentRef"
             value="MNF-2026-1222-003 / Seal SEAL-88419-NX"
             readonly
-            class="w-full px-0 py-2 text-sm font-mono font-semibold text-black bg-transparent border-0 border-b border-black cursor-not-allowed focus:outline-none"
+            class="w-full px-0 py-2 text-sm font-mono font-semibold text-black dark:text-white bg-transparent border-0 border-b border-black dark:border-white cursor-not-allowed focus:outline-none"
           />
           <label class="flex items-start gap-3 mt-4 cursor-pointer select-none">
             <input
@@ -300,61 +357,203 @@
               id="confirmRef"
               name="confirmRef"
               value="yes"
-              class="mt-0.5 h-4 w-4 accent-black border-black rounded-none"
+              aria-required="true"
+              aria-describedby="err-confirmRef"
+              class="mt-0.5 h-4 w-4 accent-black dark:accent-white border-black dark:border-white rounded-none"
             />
-            <span class="text-xs sm:text-sm text-gray-800">
-              I confirm this reference matches my official delivery notification. <span class="text-red-600">*</span>
+            <span class="text-xs sm:text-sm text-black dark:text-neutral-300">
+              <span data-i18n="ref.confirm">I confirm this reference matches my official delivery notification.</span> <span class="text-red-600">*</span>
             </span>
           </label>
-          <p id="err-confirmRef" class="hidden text-xs text-red-600 mt-1.5"></p>
+          <p id="err-confirmRef" role="alert" class="hidden text-xs text-red-600 mt-1.5"></p>
         </div>
 
         <div class="space-y-4">
-          <h3 class="text-[11px] font-bold uppercase tracking-[0.15em] text-black">
-            10. Verification Documents &mdash; JPG, PNG, or PDF (8 MB combined maximum) <span class="text-red-600">*</span>
+          <h3 class="text-[11px] font-bold uppercase tracking-[0.15em] text-black dark:text-white">
+            <span data-i18n="h10">10. Verification Documents — JPG, PNG, or PDF (6 MB combined maximum)</span> <span class="text-red-600">*</span>
           </h3>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="border border-dashed border-gray-400 p-5 bg-surface hover:border-black transition-colors">
-              <label for="idDoc" class="block text-xs font-semibold text-black mb-1">
-                (a) Clear copy/photo of government-issued photo ID
+            <div class="border border-dashed border-gray-400 dark:border-neutral-600 p-5 bg-surface dark:bg-neutral-950 hover:border-black dark:hover:border-white transition-colors">
+              <label for="idDoc" class="block text-xs font-semibold text-black dark:text-white mb-1">
+                <span data-i18n="docs.idLabel">(a) Clear copy/photo of government-issued photo ID</span> <span class="text-red-600">*</span>
               </label>
               <input
                 type="file"
                 id="idDoc"
                 name="idDoc"
                 accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"
-                class="block w-full text-xs text-gray-600 mt-3 file:mr-4 file:py-2 file:px-4 file:border-0 file:text-[11px] file:font-bold file:uppercase file:tracking-wider file:bg-black file:text-white hover:file:bg-gray-800 cursor-pointer"
+                aria-describedby="err-idDoc"
+                class="block w-full text-xs text-muted dark:text-neutral-400 mt-3 file:mr-4 file:py-2 file:px-4 file:border-0 file:text-[11px] file:font-bold file:uppercase file:tracking-wider file:bg-black file:text-white dark:file:bg-white dark:file:text-black hover:file:opacity-80 cursor-pointer"
               />
-              <p id="preview-idDoc" class="text-xs text-muted mt-3 font-mono truncate">No file selected.</p>
-              <p id="err-idDoc" class="hidden text-xs text-red-600 mt-1"></p>
+              <p id="preview-idDoc" class="text-xs text-muted dark:text-neutral-500 mt-3 font-mono truncate">No file selected.</p>
+              <p id="err-idDoc" role="alert" class="hidden text-xs text-red-600 mt-1"></p>
             </div>
 
-            <div class="border border-dashed border-gray-400 p-5 bg-surface hover:border-black transition-colors">
-              <label for="addressDoc" class="block text-xs font-semibold text-black mb-1">
-                (b) Proof of current residential address (utility bill / bank statement)
+            <div class="border border-dashed border-gray-400 dark:border-neutral-600 p-5 bg-surface dark:bg-neutral-950 hover:border-black dark:hover:border-white transition-colors">
+              <label for="addressDoc" class="block text-xs font-semibold text-black dark:text-white mb-1">
+                <span data-i18n="docs.addrLabel">(b) Proof of current residential address (utility bill / bank statement)</span> <span class="text-red-600">*</span>
               </label>
               <input
                 type="file"
                 id="addressDoc"
                 name="addressDoc"
                 accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"
-                class="block w-full text-xs text-gray-600 mt-3 file:mr-4 file:py-2 file:px-4 file:border-0 file:text-[11px] file:font-bold file:uppercase file:tracking-wider file:bg-black file:text-white hover:file:bg-gray-800 cursor-pointer"
+                aria-describedby="err-addressDoc"
+                class="block w-full text-xs text-muted dark:text-neutral-400 mt-3 file:mr-4 file:py-2 file:px-4 file:border-0 file:text-[11px] file:font-bold file:uppercase file:tracking-wider file:bg-black file:text-white dark:file:bg-white dark:file:text-black hover:file:opacity-80 cursor-pointer"
               />
-              <p id="preview-addressDoc" class="text-xs text-muted mt-3 font-mono truncate">No file selected.</p>
-              <p id="err-addressDoc" class="hidden text-xs text-red-600 mt-1"></p>
+              <p id="preview-addressDoc" class="text-xs text-muted dark:text-neutral-500 mt-3 font-mono truncate">No file selected.</p>
+              <p id="err-addressDoc" role="alert" class="hidden text-xs text-red-600 mt-1"></p>
             </div>
           </div>
+          <p class="text-xs text-muted dark:text-neutral-500 leading-relaxed">
+            <span data-i18n="docs.hint">Images over 2 MB are automatically compressed before upload. Documents must be legible and unedited.</span>
+          </p>
         </div>
 
-        <div class="pt-6 border-t border-black flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <p class="text-xs text-muted tracking-wide">Generates a session-linked KYC dossier reference for Step 02.</p>
+        <div id="acknowledgment-section" class="space-y-5 scroll-mt-24">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+            <h3 class="text-[11px] font-bold uppercase tracking-[0.15em] text-black dark:text-white">
+              <span data-i18n="h11">11. Acknowledgment of Receipt and Authorized Deliverables</span> <span class="text-red-600">*</span>
+            </h3>
+            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted dark:text-neutral-500">
+              <span data-i18n="ack.rev">Schedule Rev. 1</span> &bull; 6 <span data-i18n="ack.items">Line Items</span>
+            </p>
+          </div>
+
+          <p data-i18n="ack.lead" class="text-xs text-muted dark:text-neutral-400 leading-relaxed max-w-2xl">
+            The undersigned consignee confirms that the following schedule constitutes the complete and exact set of authorized deliverables under consignment reference MNF-2026-1222-003 / Seal SEAL-88419-NX. No item outside this schedule is claimable.
+          </p>
+
+          <div class="border border-line dark:border-neutral-800 bg-white dark:bg-black">
+            <div class="hidden md:grid grid-cols-[2.5rem_1fr_4rem_1.4fr] gap-4 px-5 py-3 border-b border-black dark:border-white text-[10px] font-bold uppercase tracking-[0.18em] text-muted dark:text-neutral-400">
+              <span data-i18n="ack.colNo">No.</span>
+              <span data-i18n="ack.colDesc">Item Description</span>
+              <span data-i18n="ack.colQty">Qty</span>
+              <span data-i18n="ack.colSpec">Generic Specifications</span>
+            </div>
+
+            <ol class="divide-y divide-line dark:divide-neutral-800">
+              <li class="grid grid-cols-[2rem_1fr] md:grid-cols-[2.5rem_1fr_4rem_1.4fr] gap-x-4 gap-y-1.5 px-5 py-4">
+                <span class="font-mono text-[11px] text-muted dark:text-neutral-500 pt-0.5">01</span>
+                <span data-i18n="item.1" class="text-sm font-semibold text-black dark:text-white">Cash Sum (USD)</span>
+                <span class="col-start-2 md:col-start-auto font-mono text-[11px] md:text-xs text-muted dark:text-neutral-400 md:pt-0.5">1 Lot</span>
+                <span class="col-start-2 md:col-start-auto text-xs text-muted dark:text-neutral-400 leading-relaxed">
+                  Total value of Twelve Thousand U.S. Dollars ($12,000.00); legal tender verified by count.
+                </span>
+              </li>
+              <li class="grid grid-cols-[2rem_1fr] md:grid-cols-[2.5rem_1fr_4rem_1.4fr] gap-x-4 gap-y-1.5 px-5 py-4">
+                <span class="font-mono text-[11px] text-muted dark:text-neutral-500 pt-0.5">02</span>
+                <span data-i18n="item.2" class="text-sm font-semibold text-black dark:text-white">Marriage Certificate</span>
+                <span class="col-start-2 md:col-start-auto font-mono text-[11px] md:text-xs text-muted dark:text-neutral-400 md:pt-0.5">1</span>
+                <span class="col-start-2 md:col-start-auto text-xs text-muted dark:text-neutral-400 leading-relaxed">
+                  Official certified copy on standard archival/security paper, bearing authorized seals and signatures.
+                </span>
+              </li>
+              <li class="grid grid-cols-[2rem_1fr] md:grid-cols-[2.5rem_1fr_4rem_1.4fr] gap-x-4 gap-y-1.5 px-5 py-4">
+                <span class="font-mono text-[11px] text-muted dark:text-neutral-500 pt-0.5">03</span>
+                <span data-i18n="item.3" class="text-sm font-semibold text-black dark:text-white">Engagement Ring</span>
+                <span class="col-start-2 md:col-start-auto font-mono text-[11px] md:text-xs text-muted dark:text-neutral-400 md:pt-0.5">1</span>
+                <span class="col-start-2 md:col-start-auto text-xs text-muted dark:text-neutral-400 leading-relaxed">
+                  Precious metal band with primary gemstone setting; delivered in a protective presentation box.
+                </span>
+              </li>
+              <li class="grid grid-cols-[2rem_1fr] md:grid-cols-[2.5rem_1fr_4rem_1.4fr] gap-x-4 gap-y-1.5 px-5 py-4">
+                <span class="font-mono text-[11px] text-muted dark:text-neutral-500 pt-0.5">04</span>
+                <span class="text-sm font-semibold text-black dark:text-white">
+                  <span data-i18n="item.4">Rose Flower</span> <span class="font-normal text-muted dark:text-neutral-500">(<span data-i18n="item.4suffix">Perishable</span>)</span>
+                </span>
+                <span class="col-start-2 md:col-start-auto font-mono text-[11px] md:text-xs text-muted dark:text-neutral-400 md:pt-0.5">1</span>
+                <span class="col-start-2 md:col-start-auto text-xs text-muted dark:text-neutral-400 leading-relaxed">
+                  Freshly cut botanical specimen; fragile, temperature-sensitive item packaged to maintain temporary freshness.
+                </span>
+              </li>
+              <li class="grid grid-cols-[2rem_1fr] md:grid-cols-[2.5rem_1fr_4rem_1.4fr] gap-x-4 gap-y-1.5 px-5 py-4">
+                <span class="font-mono text-[11px] text-muted dark:text-neutral-500 pt-0.5">05</span>
+                <span data-i18n="item.5" class="text-sm font-semibold text-black dark:text-white">Branded T-Shirt</span>
+                <span class="col-start-2 md:col-start-auto font-mono text-[11px] md:text-xs text-muted dark:text-neutral-400 md:pt-0.5">1</span>
+                <span class="col-start-2 md:col-start-auto text-xs text-muted dark:text-neutral-400 leading-relaxed">
+                  Standard-weight cotton/blend apparel featuring official branding/logo; new, unworn condition.
+                </span>
+              </li>
+              <li class="grid grid-cols-[2rem_1fr] md:grid-cols-[2.5rem_1fr_4rem_1.4fr] gap-x-4 gap-y-1.5 px-5 py-4">
+                <span class="font-mono text-[11px] text-muted dark:text-neutral-500 pt-0.5">06</span>
+                <span data-i18n="item.6" class="text-sm font-semibold text-black dark:text-white">Special Invitation Letter</span>
+                <span class="col-start-2 md:col-start-auto font-mono text-[11px] md:text-xs text-muted dark:text-neutral-400 md:pt-0.5">1</span>
+                <span class="col-start-2 md:col-start-auto text-xs text-muted dark:text-neutral-400 leading-relaxed">
+                  Official printed correspondence on heavyweight stationery, sealed in a protective envelope.
+                </span>
+              </li>
+            </ol>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-5 py-3 border-t border-black dark:border-white bg-surface dark:bg-neutral-950">
+              <span data-i18n="ack.total" class="text-[10px] font-bold uppercase tracking-[0.18em] text-black dark:text-white">Total Declared Value</span>
+              <span class="font-mono text-xs font-semibold text-black dark:text-white">USD 12,000.00 &bull; 6</span>
+            </div>
+          </div>
+
+          <div class="border border-line dark:border-neutral-800 bg-surface dark:bg-neutral-950 p-5 sm:p-6">
+            <p data-i18n="ack.declTitle" class="text-[10px] font-bold uppercase tracking-[0.2em] text-black dark:text-white mb-3">Declaration and Confirmation</p>
+            <p data-i18n="ack.decl" class="text-xs sm:text-sm text-black dark:text-neutral-300 leading-relaxed">
+              By signing below, I formally verify and acknowledge that the aforementioned items listed in the Schedule of Items represent the exact deliverables authorized to be received by me, and that I shall inspect said items upon delivery to verify their condition, count, and compliance with the applicable specifications noted above.
+            </p>
+            <p data-i18n="ack.note" class="text-xs text-muted dark:text-neutral-500 leading-relaxed mt-4 pt-4 border-t border-line dark:border-neutral-800">
+              Note: Perishable items are accepted in their present condition at the time of physical handover.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[1fr_10rem] gap-6 mt-6">
+              <div>
+                <label for="signature" class="block text-[10px] font-bold uppercase tracking-[0.18em] text-muted dark:text-neutral-400 mb-2">
+                  <span data-i18n="ack.sigLabel">Authorized Signature (typed full legal name)</span> <span class="text-red-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="signature"
+                  name="signature"
+                  autocomplete="off"
+                  aria-required="true"
+                  aria-describedby="err-signature"
+                  maxlength="120"
+                  class="w-full px-0 py-2 font-display text-lg font-semibold tracking-tight bg-transparent border-0 border-b border-black dark:border-white focus:outline-none transition-colors"
+                />
+                <p id="err-signature" role="alert" class="hidden text-xs text-red-600 mt-1.5"></p>
+              </div>
+              <div>
+                <span data-i18n="ack.dateLabel" class="block text-[10px] font-bold uppercase tracking-[0.18em] text-muted dark:text-neutral-400 mb-2">Date of Acknowledgment</span>
+                <p id="ack-date" class="font-mono text-sm text-black dark:text-white py-2 border-b border-line dark:border-neutral-800">&mdash;</p>
+              </div>
+            </div>
+
+            <label class="flex items-start gap-3 mt-6 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                id="ackReceipt"
+                name="ackReceipt"
+                value="yes"
+                aria-required="true"
+                aria-describedby="err-ackReceipt"
+                class="mt-0.5 h-4 w-4 accent-black dark:accent-white border-black dark:border-white rounded-none"
+              />
+              <span class="text-xs sm:text-sm text-black dark:text-neutral-300 leading-relaxed">
+                <span data-i18n="ack.check">I have read and understood the Schedule of Items and the Declaration above, and confirm these are my authorized deliverables.</span> <span class="text-red-600">*</span>
+              </span>
+            </label>
+            <p id="err-ackReceipt" role="alert" class="hidden text-xs text-red-600 mt-1.5"></p>
+          </div>
+
+          <input type="hidden" name="scheduleVersion" value="MNF-2026-1222-003/REV-1" />
+          <input type="hidden" name="declaredValueUSD" value="12000.00" />
+          <input type="hidden" name="lineItemCount" value="6" />
+        </div>
+
+        <div class="pt-6 border-t border-black dark:border-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <p data-i18n="submit.note" class="text-xs text-muted dark:text-neutral-500 tracking-wide">Generates a session-linked KYC dossier reference for Step 02.</p>
           <button
             type="submit"
             id="submit-btn"
-            class="w-full sm:w-auto px-8 py-4 bg-black hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-[0.2em] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            class="w-full sm:w-auto px-8 py-4 bg-black dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white dark:text-black text-xs font-bold uppercase tracking-[0.2em] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            Submit KYC &amp; Proceed &rarr;
+            <span data-i18n="submit.btn">Submit KYC &amp; Proceed &rarr;</span>
           </button>
         </div>
       </form>
@@ -362,50 +561,58 @@
 
     <section id="confirmation-section" class="hidden">
       <div class="p-6 bg-black text-white flex items-start gap-4 mb-8">
-        <svg class="w-6 h-6 flex-shrink-0 mt-0.5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-6 h-6 flex-shrink-0 mt-0.5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
         </svg>
         <div>
           <h2 class="font-display text-base sm:text-lg font-bold uppercase tracking-wider">KYC Dossier Accepted</h2>
-          <p class="text-xs sm:text-sm text-gray-300 mt-1">Your ownership claim has been logged. Proceed to the portal to complete device biometric verification.</p>
+          <p class="text-xs sm:text-sm text-gray-300 mt-1">Your ownership claim and delivery acknowledgment have been logged. Proceed to the portal to complete device biometric verification.</p>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-line border border-line mb-8">
-        <div class="bg-white p-5">
-          <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-muted mb-1">KYC Reference ID</span>
-          <strong id="conf-kyc-ref" class="font-mono text-black text-base"></strong>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-line dark:bg-neutral-800 border border-line dark:border-neutral-800 mb-8">
+        <div class="bg-white dark:bg-black p-5">
+          <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-muted dark:text-neutral-400 mb-1">KYC Reference ID</span>
+          <strong id="conf-kyc-ref" class="font-mono text-black dark:text-white text-base"></strong>
         </div>
-        <div class="bg-white p-5">
-          <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-muted mb-1">Submission Timestamp</span>
-          <strong id="conf-timestamp" class="font-mono text-black text-sm"></strong>
+        <div class="bg-white dark:bg-black p-5">
+          <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-muted dark:text-neutral-400 mb-1">Submission Timestamp</span>
+          <strong id="conf-timestamp" class="font-mono text-black dark:text-white text-sm"></strong>
         </div>
-        <div class="bg-white p-5">
-          <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-muted mb-1">Manifest &amp; Seal Reference</span>
-          <strong class="font-mono text-black text-sm">MNF-2026-1222-003 / SEAL-88419-NX</strong>
+        <div class="bg-white dark:bg-black p-5">
+          <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-muted dark:text-neutral-400 mb-1">Manifest &amp; Seal Reference</span>
+          <strong class="font-mono text-black dark:text-white text-sm">MNF-2026-1222-003 / SEAL-88419-NX</strong>
         </div>
-        <div class="bg-white p-5">
-          <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-muted mb-1">Consignee Name</span>
-          <strong id="conf-name" class="text-black text-sm"></strong>
+        <div class="bg-white dark:bg-black p-5">
+          <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-muted dark:text-neutral-400 mb-1">Acknowledged Deliverables</span>
+          <strong class="text-black dark:text-white text-sm">6 / 6 items &bull; USD 12,000.00</strong>
+        </div>
+        <div class="bg-white dark:bg-black p-5">
+          <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-muted dark:text-neutral-400 mb-1">Consignee Name</span>
+          <strong id="conf-name" class="text-black dark:text-white text-sm"></strong>
+        </div>
+        <div class="bg-white dark:bg-black p-5">
+          <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-muted dark:text-neutral-400 mb-1">Signature on Record</span>
+          <strong id="conf-signature" class="text-black dark:text-white text-sm"></strong>
         </div>
       </div>
 
-      <div class="bg-surface border border-line text-black font-mono text-xs p-4 mb-8 break-all" id="conf-url-preview"></div>
+      <div class="bg-surface dark:bg-neutral-950 border border-line dark:border-neutral-800 text-black dark:text-white font-mono text-xs p-4 mb-8 break-all" id="conf-url-preview"></div>
 
-      <div class="flex flex-col sm:flex-row gap-4">
+      <div class="flex flex-col sm:flex-row gap-4 no-print">
         <a
           id="portal-redirect-btn"
           href="https://bigihit-portal.onrender.com"
           class="inline-flex items-center justify-center px-8 py-4 bg-black dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white dark:text-black text-xs font-bold uppercase tracking-[0.2em] transition-colors text-center"
         >
-          Proceed to Biometric Portal &rarr;
+          <span data-i18n="conf.proceed">Proceed to Biometric Portal &rarr;</span>
         </a>
         <button
           type="button"
           onclick="resetForm()"
           class="inline-flex items-center justify-center px-8 py-4 bg-white dark:bg-black hover:bg-surface dark:hover:bg-neutral-900 text-black dark:text-white border border-black dark:border-white text-xs font-bold uppercase tracking-[0.2em] transition-colors"
         >
-          Edit / Submit Another
+          <span data-i18n="conf.edit">Edit / Submit Another</span>
         </button>
       </div>
     </section>
@@ -416,40 +623,40 @@
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-neutral-800 pb-6">
         <span class="font-display text-sm font-bold tracking-[0.2em] uppercase">BIGHIT SECURED</span>
         <div class="flex flex-wrap gap-5 text-[10px] font-bold tracking-[0.18em] uppercase text-neutral-400">
-          <a href="#" class="hover:text-white transition-colors">HYBE</a>
-          <a href="#" class="hover:text-white transition-colors">BIGHIT AUDITION</a>
-          <a href="#" class="hover:text-white transition-colors">WEVERSE SHOP</a>
-          <a href="#" class="hover:text-white transition-colors">WEVERSE</a>
+          <a href="https://hybe.com" target="_blank" rel="noopener" class="hover:text-white transition-colors">HYBE</a>
+          <a href="https://ibighit.com" target="_blank" rel="noopener" class="hover:text-white transition-colors">BIGHIT MUSIC</a>
+          <a href="https://weverseshop.io" target="_blank" rel="noopener" class="hover:text-white transition-colors">WEVERSE SHOP</a>
+          <a href="https://weverse.io" target="_blank" rel="noopener" class="hover:text-white transition-colors">WEVERSE</a>
         </div>
       </div>
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[10px] uppercase tracking-[0.16em] text-neutral-400">
-        <span>&copy; 2026 Bigihit Secured Management. All rights reserved.</span>
+        <span>&copy; 2026 BigHit Secured Management. All rights reserved.</span>
         <div class="flex flex-wrap gap-5">
-          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
-          <a href="#" class="hover:text-white transition-colors">Cookie Policy</a>
-          <span>72-Hour Verification Window</span>
+          <a href="#footer-section" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#footer-section" class="hover:text-white transition-colors">Cookie Policy</a>
+          <span data-i18n="footer.window">72-Hour Verification Window</span>
         </div>
       </div>
     </div>
   </footer>
 
-  <div id="cookie-banner" class="fixed bottom-0 inset-x-0 z-50 bg-neutral-950 text-white border-t border-neutral-800 px-5 sm:px-8 py-4">
+  <div id="cookie-banner" class="fixed bottom-0 inset-x-0 z-50 bg-neutral-950 text-white border-t border-neutral-800 px-5 sm:px-8 py-4 no-print">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-      <p class="text-[11px] text-neutral-300 leading-relaxed max-w-2xl">
-        This portal uses essential cookies to maintain session continuity between the KYC dossier and the verification portal.
+      <p data-i18n="cookie.text" class="text-[11px] text-neutral-300 leading-relaxed max-w-2xl">
+        This portal stores your dossier reference and language preference on this device so the verification session survives a reload. No tracking cookies are used.
       </p>
       <div class="flex items-center gap-2 flex-shrink-0">
-        <button type="button" onclick="dismissCookies()" class="px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] border border-neutral-600 hover:border-white transition-colors">
-          Decline
+        <button type="button" onclick="dismissCookies('declined')" class="px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] border border-neutral-600 hover:border-white transition-colors">
+          <span data-i18n="cookie.decline">Decline</span>
         </button>
-        <button type="button" onclick="dismissCookies()" class="px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] bg-white text-black hover:bg-neutral-200 transition-colors">
-          Accept All
+        <button type="button" onclick="dismissCookies('accepted')" class="px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] bg-white text-black hover:bg-neutral-200 transition-colors">
+          <span data-i18n="cookie.accept">Accept All</span>
         </button>
       </div>
     </div>
   </div>
 
-  <div id="loading-modal" class="hidden fixed inset-0 z-[60] bg-black/70 flex items-center justify-center px-5" role="dialog" aria-modal="true" aria-labelledby="loading-title" aria-live="polite">
+  <div id="loading-modal" class="hidden fixed inset-0 z-[60] bg-black/70 items-center justify-center px-5" role="dialog" aria-modal="true" aria-labelledby="loading-title" aria-live="polite">
     <div class="bg-white dark:bg-black text-black dark:text-white border border-black dark:border-white w-full max-w-md p-6 sm:p-8">
       <p class="text-[10px] font-bold tracking-[0.2em] uppercase text-muted dark:text-neutral-400 mb-2">Protocol ID-2026-RUS</p>
       <h2 id="loading-title" class="font-display text-xl font-bold uppercase tracking-tight mb-6">Processing Dossier</h2>
@@ -458,84 +665,380 @@
       </div>
       <ul class="space-y-3 text-xs font-semibold uppercase tracking-[0.12em]">
         <li data-step>Checking identity fields</li>
-        <li data-step>Uploading verification documents</li>
+        <li data-step>Compressing and uploading documents</li>
         <li data-step>Logging KYC dossier</li>
       </ul>
     </div>
   </div>
-
   <script>
-    const PORTAL_BASE_URL = "https://bigihit-portal.onrender.com";
-    const MAX_FILE_BYTES = 8 * 1024 * 1024;
-    const MAX_TOTAL_UPLOAD_BYTES = 7.5 * 1024 * 1024;
-    const ALLOWED_TYPES = ["image/jpeg", "image/png", "application/pdf"];
-    const SUBMIT_TIMEOUT_MS = 30 * 1000;
-    const FORM_FIELD_IDS = ["fullName", "dob", "nationality", "address", "phone", "email", "idType", "idNumber", "idExpiry", "confirmRef", "idDoc", "addressDoc"];
+    "use strict";
 
+    const PORTAL_BASE_URL = "https://bigihit-portal.onrender.com";
+    // Optional: set to an endpoint on the portal that accepts the dossier JSON.
+    // When empty, only the reference is handed off via query string + sessionStorage.
+    const PORTAL_KYC_ENDPOINT = "";
+    const MAX_FILE_BYTES = 4 * 1024 * 1024;
+    const MAX_TOTAL_UPLOAD_BYTES = 6 * 1024 * 1024;
+    const SHRINK_THRESHOLD = 2 * 1024 * 1024;
+    const ALLOWED_TYPES = ["image/jpeg", "image/png", "application/pdf"];
+    const SUBMIT_TIMEOUT_MS = 30000;
+    const FORM_FIELD_IDS = [
+      "fullName", "dob", "nationality", "address", "phone", "email",
+      "idType", "idNumber", "idExpiry", "confirmRef",
+      "idDoc", "addressDoc", "signature", "ackReceipt"
+    ];
+
+    /* ---------------- theme ---------------- */
+    const themeBtn = document.getElementById("theme-toggle");
+    function paintThemeBtn() {
+      themeBtn.textContent = document.documentElement.classList.contains("dark") ? "LIGHT" : "DARK";
+    }
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle("dark");
-      document.getElementById("theme-toggle").textContent = isDark ? "LIGHT" : "DARK";
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+      paintThemeBtn();
+    }
+    themeBtn.addEventListener("click", toggleTheme);
+    paintThemeBtn();
+
+    /* ---------------- nav drawer ---------------- */
+    const drawer = document.getElementById("nav-drawer");
+    const menuBtn = document.getElementById("menu-toggle");
+    let lastFocused = null;
+
+    function setMenuLabel(open) {
+      const key = open ? "menu.close" : "menu.open";
+      menuBtn.innerHTML = '<span data-i18n="' + key + '">' + t(key) + "</span>";
     }
 
-    function toggleMenu() {
-      const drawer = document.getElementById("nav-drawer");
-      const isHidden = drawer.classList.toggle("hidden");
-      document.getElementById("menu-toggle").textContent = isHidden ? "MENU" : "CLOSE";
+    function toggleMenu(force) {
+      const open = typeof force === "boolean" ? !force : !drawer.classList.contains("hidden");
+      drawer.classList.toggle("hidden", !open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      document.body.style.overflow = open ? "hidden" : "";
+      setMenuLabel(open);
+      if (open) {
+        lastFocused = document.activeElement;
+        drawer.querySelector("a, button")?.focus();
+      } else if (lastFocused) {
+        lastFocused.focus();
+        lastFocused = null;
+      }
     }
 
-    function dismissCookies() {
+    menuBtn.addEventListener("click", () => toggleMenu());
+    document.querySelectorAll("[data-close-menu]").forEach((el) => {
+      el.addEventListener("click", () => toggleMenu(false));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (drawer.classList.contains("hidden")) return;
+      if (e.key === "Escape") {
+        toggleMenu(false);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const focusables = drawer.querySelectorAll("a[href], button, select, input, [tabindex]:not([tabindex='-1'])");
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+
+    /* ---------------- cookies banner ---------------- */
+    function dismissCookies(state) {
+      localStorage.setItem("cookieNotice", state);
+      document.getElementById("cookie-banner").classList.add("hidden");
+    }
+    if (localStorage.getItem("cookieNotice")) {
       document.getElementById("cookie-banner").classList.add("hidden");
     }
 
+    /* ---------------- i18n ---------------- */
+    const T = {
+      ENG: {
+        "header.subtitle": "Consignee KYC & Ownership Claim • ID-2026-RUS",
+        "badge.pending": "STEP 01 / 02 • PENDING",
+        "badge.done": "VERIFIED • REDIRECTING",
+        "menu.open": "MENU", "menu.close": "CLOSE",
+        "nav.title": "Navigation",
+        "nav.claim": "01 / Ownership Claim",
+        "nav.schedule": "02 / Authorized Deliverables",
+        "nav.portal": "03 / Verification Portal",
+        "nav.policies": "04 / Legal & Policies",
+        "nav.protocol": "Active Protocol",
+        "nav.protocolId": "Protocol", "nav.manifest": "Manifest", "nav.seal": "Seal", "nav.window": "Window",
+        "page.kicker": "Protocol ID-2026-RUS",
+        "page.title": "Ownership Verification",
+        "page.lead": "Complete the required identity dossier below to unlock biometric verification on the portal. The verification window closes 72 hours after delivery notification.",
+        "h1": "01. Full Legal Name", "h2": "02. Date of Birth", "h3": "03. Nationality / Country of Residence",
+        "h4": "04. Full Residential Delivery Address (with postal code)", "h5": "05. Active Phone Number",
+        "h6": "06. Email Address", "h7": "07. Government ID Type", "h7b": "ID Number", "h8": "08. ID Expiration Date",
+        "h9": "09. Confirmation of Consignment Reference",
+        "h10": "10. Verification Documents — JPG, PNG, or PDF (6 MB combined maximum)",
+        "h11": "11. Acknowledgment of Receipt and Authorized Deliverables",
+        "ph.address": "Street address, apartment/suite, city, region, postal code, country",
+        "opt.selectId": "Select ID type", "opt.passport": "Passport", "opt.nationalId": "National ID Card", "opt.license": "Driver's License",
+        "ref.confirm": "I confirm this reference matches my official delivery notification.",
+        "docs.idLabel": "(a) Clear copy/photo of government-issued photo ID",
+        "docs.addrLabel": "(b) Proof of current residential address (utility bill / bank statement)",
+        "docs.hint": "Images over 2 MB are automatically compressed before upload. Documents must be legible and unedited.",
+        "ack.rev": "Schedule Rev. 1", "ack.items": "Line Items",
+        "ack.lead": "The undersigned consignee confirms that the following schedule constitutes the complete and exact set of authorized deliverables under consignment reference MNF-2026-1222-003 / Seal SEAL-88419-NX. No item outside this schedule is claimable.",
+        "ack.colNo": "No.", "ack.colDesc": "Item Description", "ack.colQty": "Qty", "ack.colSpec": "Generic Specifications",
+        "item.1": "Cash Sum (USD)", "item.2": "Marriage Certificate", "item.3": "Engagement Ring",
+        "item.4": "Rose Flower", "item.4suffix": "Perishable", "item.5": "Branded T-Shirt", "item.6": "Special Invitation Letter",
+        "ack.total": "Total Declared Value",
+        "ack.declTitle": "Declaration and Confirmation",
+        "ack.decl": "By signing below, I formally verify and acknowledge that the aforementioned items listed in the Schedule of Items represent the exact deliverables authorized to be received by me, and that I shall inspect said items upon delivery to verify their condition, count, and compliance with the applicable specifications noted above.",
+        "ack.note": "Note: Perishable items are accepted in their present condition at the time of physical handover.",
+        "ack.sigLabel": "Authorized Signature (typed full legal name)", "ack.dateLabel": "Date of Acknowledgment",
+        "ack.check": "I have read and understood the Schedule of Items and the Declaration above, and confirm these are my authorized deliverables.",
+        "submit.note": "Generates a session-linked KYC dossier reference for Step 02.",
+        "submit.btn": "Submit KYC & Proceed →",
+        "conf.proceed": "Proceed to Biometric Portal →", "conf.edit": "Edit / Submit Another",
+        "footer.window": "72-Hour Verification Window",
+        "cookie.text": "This portal stores your dossier reference and language preference on this device so the verification session survives a reload. No tracking cookies are used.",
+        "cookie.decline": "Decline", "cookie.accept": "Accept All"
+      },
+      KOR: {
+        "header.subtitle": "수하인 KYC 및 소유권 주장 • ID-2026-RUS",
+        "badge.pending": "단계 01 / 02 • 대기 중",
+        "badge.done": "확인됨 • 이동 중",
+        "menu.open": "메뉴", "menu.close": "닫기",
+        "nav.title": "내비게이션",
+        "nav.claim": "01 / 소유권 주장",
+        "nav.schedule": "02 / 승인 인도물",
+        "nav.portal": "03 / 인증 포털",
+        "nav.policies": "04 / 법적 고지 및 정책",
+        "nav.protocol": "활성 프로토콜",
+        "nav.protocolId": "프로토콜", "nav.manifest": "매니페스트", "nav.seal": "봉인", "nav.window": "기한",
+        "page.kicker": "프로토콜 ID-2026-RUS",
+        "page.title": "소유권 인증",
+        "page.lead": "포털에서 생체 인증을 진행하려면 아래 신원 서류를 모두 작성하십시오. 인증 기한은 배송 통지 후 72시간입니다.",
+        "h1": "01. 법적 성명", "h2": "02. 생년월일", "h3": "03. 국적 / 거주 국가",
+        "h4": "04. 전체 거주지 주소 (우편번호 포함)", "h5": "05. 사용 중인 전화번호",
+        "h6": "06. 이메일 주소", "h7": "07. 정부 발행 신분증 종류", "h7b": "신분증 번호", "h8": "08. 신분증 만료일",
+        "h9": "09. 위탁 참조번호 확인",
+        "h10": "10. 인증 서류 — JPG, PNG 또는 PDF (합계 최대 6MB)",
+        "h11": "11. 수령 확인 및 승인 인도물",
+        "ph.address": "도로명 주소, 동/호수, 도시, 지역, 우편번호, 국가",
+        "opt.selectId": "신분증 종류 선택", "opt.passport": "여권", "opt.nationalId": "주민등록증", "opt.license": "운전면허증",
+        "ref.confirm": "이 참조번호가 공식 배송 통지와 일치함을 확인합니다.",
+        "docs.idLabel": "(a) 정부 발행 신분증 사본 또는 사진 (선명하게)",
+        "docs.addrLabel": "(b) 현 거주지 증빙 (공과금 고지서 / 은행 거래명세서)",
+        "docs.hint": "2MB를 초과하는 이미지는 업로드 전 자동 압축됩니다. 서류는 판독 가능해야 하며 편집되지 않아야 합니다.",
+        "ack.rev": "일정 개정 1", "ack.items": "항목",
+        "ack.lead": "서명한 수하인은 아래 일정이 위탁 참조번호 MNF-2026-1222-003 / 봉인 SEAL-88419-NX에 따른 승인 인도물의 완전하고 정확한 목록임을 확인합니다. 본 일정 외의 물품은 청구할 수 없습니다.",
+        "ack.colNo": "번호", "ack.colDesc": "물품 설명", "ack.colQty": "수량", "ack.colSpec": "일반 사양",
+        "item.1": "현금 (USD)", "item.2": "혼인 증명서", "item.3": "약혼 반지",
+        "item.4": "장미꽃", "item.4suffix": "부패성", "item.5": "브랜드 티셔츠", "item.6": "특별 초대장",
+        "ack.total": "총 신고 가액",
+        "ack.declTitle": "선언 및 확인",
+        "ack.decl": "아래에 서명함으로써, 본인은 물품 일정에 기재된 위 물품이 본인에게 인도가 승인된 정확한 인도물임을 공식적으로 확인하며, 인도 시 물품의 상태·수량·위 기재 사양 준수 여부를 검사할 것임을 확인합니다.",
+        "ack.note": "참고: 부패성 물품은 실제 인도 시점의 상태로 수령합니다.",
+        "ack.sigLabel": "승인 서명 (법적 성명 입력)", "ack.dateLabel": "확인 일자",
+        "ack.check": "위 물품 일정과 선언을 읽고 이해했으며, 이것이 본인의 승인 인도물임을 확인합니다.",
+        "submit.note": "2단계용 세션 연동 KYC 서류 참조번호를 생성합니다.",
+        "submit.btn": "KYC 제출 및 계속 →",
+        "conf.proceed": "생체 인증 포털로 이동 →", "conf.edit": "수정 / 추가 제출",
+        "footer.window": "72시간 인증 기한",
+        "cookie.text": "이 포털은 새로고침 후에도 인증 세션이 유지되도록 서류 참조번호와 언어 설정을 이 기기에 저장합니다. 추적 쿠키는 사용하지 않습니다.",
+        "cookie.decline": "거부", "cookie.accept": "모두 허용"
+      },
+      JPN: {
+        "header.subtitle": "受荷主KYC・所有権主張 • ID-2026-RUS",
+        "badge.pending": "ステップ 01 / 02 • 保留中",
+        "badge.done": "確認済み • 転送中",
+        "menu.open": "メニュー", "menu.close": "閉じる",
+        "nav.title": "ナビゲーション",
+        "nav.claim": "01 / 所有権主張",
+        "nav.schedule": "02 / 認可引渡物",
+        "nav.portal": "03 / 認証ポータル",
+        "nav.policies": "04 / 法的事項・ポリシー",
+        "nav.protocol": "有効プロトコル",
+        "nav.protocolId": "プロトコル", "nav.manifest": "マニフェスト", "nav.seal": "封印", "nav.window": "期限",
+        "page.kicker": "プロトコル ID-2026-RUS",
+        "page.title": "所有権の認証",
+        "page.lead": "ポータルで生体認証を進めるには、以下の身元書類をすべて入力してください。認証期限は配送通知から72時間です。",
+        "h1": "01. 法定氏名", "h2": "02. 生年月日", "h3": "03. 国籍 / 居住国",
+        "h4": "04. 居住地の完全な住所（郵便番号を含む）", "h5": "05. 有効な電話番号",
+        "h6": "06. メールアドレス", "h7": "07. 政府発行IDの種類", "h7b": "ID番号", "h8": "08. ID有効期限",
+        "h9": "09. 委託参照番号の確認",
+        "h10": "10. 認証書類 — JPG、PNG、PDF（合計6MBまで）",
+        "h11": "11. 受領確認および認可引渡物",
+        "ph.address": "番地、建物名・部屋番号、市区町村、都道府県、郵便番号、国",
+        "opt.selectId": "IDの種類を選択", "opt.passport": "パスポート", "opt.nationalId": "国民IDカード", "opt.license": "運転免許証",
+        "ref.confirm": "この参照番号が公式の配送通知と一致することを確認します。",
+        "docs.idLabel": "(a) 政府発行の顔写真付きIDの鮮明なコピー／写真",
+        "docs.addrLabel": "(b) 現住所の証明（公共料金請求書／銀行取引明細書）",
+        "docs.hint": "2MBを超える画像はアップロード前に自動圧縮されます。書類は判読可能で未編集である必要があります。",
+        "ack.rev": "日程 改訂1", "ack.items": "明細",
+        "ack.lead": "署名した受荷主は、以下の日程が委託参照番号 MNF-2026-1222-003 / 封印 SEAL-88419-NX に基づく認可引渡物の完全かつ正確な一覧であることを確認します。本日程以外の物品は請求できません。",
+        "ack.colNo": "番号", "ack.colDesc": "品目", "ack.colQty": "数量", "ack.colSpec": "一般仕様",
+        "item.1": "現金（USD）", "item.2": "婚姻証明書", "item.3": "婚約指輪",
+        "item.4": "バラの花", "item.4suffix": "生鮮", "item.5": "ブランドTシャツ", "item.6": "特別招待状",
+        "ack.total": "申告総額",
+        "ack.declTitle": "宣言および確認",
+        "ack.decl": "以下に署名することにより、本名は、品目日程に記載された上記の物品が本名への引渡しが認可された正確な引渡物であることを正式に確認し、引渡し時にその状態・数量・上記仕様への適合性を検査することを確認します。",
+        "ack.note": "注：生鮮品は実際の引渡し時点の状態で受領します。",
+        "ack.sigLabel": "権限ある署名（法定氏名を入力）", "ack.dateLabel": "確認日",
+        "ack.check": "上記の品目日程と宣言を読み理解し、これが自身の認可引渡物であることを確認します。",
+        "submit.note": "ステップ02用のセッション連携KYC参照番号を生成します。",
+        "submit.btn": "KYCを送信して進む →",
+        "conf.proceed": "生体認証ポータルへ →", "conf.edit": "編集 / 追加送信",
+        "footer.window": "72時間の認証期限",
+        "cookie.text": "このポータルは、再読み込み後も認証セッションが維持されるよう、書類参照番号と言語設定をこの端末に保存します。追跡Cookieは使用しません。",
+        "cookie.decline": "拒否", "cookie.accept": "すべて許可"
+      },
+      CHN: {
+        "header.subtitle": "收货人KYC与所有权主张 • ID-2026-RUS",
+        "badge.pending": "步骤 01 / 02 • 待处理",
+        "badge.done": "已核实 • 跳转中",
+        "menu.open": "菜单", "menu.close": "关闭",
+        "nav.title": "导航",
+        "nav.claim": "01 / 所有权主张",
+        "nav.schedule": "02 / 授权交付物",
+        "nav.portal": "03 / 验证门户",
+        "nav.policies": "04 / 法律与政策",
+        "nav.protocol": "生效协议",
+        "nav.protocolId": "协议", "nav.manifest": "舱单", "nav.seal": "封条", "nav.window": "期限",
+        "page.kicker": "协议 ID-2026-RUS",
+        "page.title": "所有权验证",
+        "page.lead": "请完整填写以下身份档案，以便在门户上解锁生物识别验证。验证期限为配送通知后72小时。",
+        "h1": "01. 法定全名", "h2": "02. 出生日期", "h3": "03. 国籍 / 居住国",
+        "h4": "04. 完整居住配送地址（含邮编）", "h5": "05. 有效电话号码",
+        "h6": "06. 电子邮箱", "h7": "07. 政府证件类型", "h7b": "证件号码", "h8": "08. 证件有效期",
+        "h9": "09. 确认托运参考号",
+        "h10": "10. 验证文件 — JPG、PNG 或 PDF（合计最大 6MB）",
+        "h11": "11. 收货确认与授权交付物",
+        "ph.address": "街道地址、门牌/单元、城市、省份、邮编、国家",
+        "opt.selectId": "选择证件类型", "opt.passport": "护照", "opt.nationalId": "身份证", "opt.license": "驾驶证",
+        "ref.confirm": "本人确认该参考号与官方配送通知一致。",
+        "docs.idLabel": "(a) 政府签发的带照片证件的清晰副本/照片",
+        "docs.addrLabel": "(b) 现居住地址证明（水电账单 / 银行对账单）",
+        "docs.hint": "超过 2MB 的图片将在上传前自动压缩。文件须清晰可读且未经编辑。",
+        "ack.rev": "清单 修订1", "ack.items": "项",
+        "ack.lead": "签署的收货人确认，以下清单构成托运参考号 MNF-2026-1222-003 / 封条 SEAL-88419-NX 项下完整且准确的授权交付物。本清单之外的物品不可主张。",
+        "ack.colNo": "编号", "ack.colDesc": "物品描述", "ack.colQty": "数量", "ack.colSpec": "通用规格",
+        "item.1": "现金（美元）", "item.2": "结婚证书", "item.3": "订婚戒指",
+        "item.4": "玫瑰鲜花", "item.4suffix": "易腐", "item.5": "品牌T恤", "item.6": "特别邀请函",
+        "ack.total": "申报总价值",
+        "ack.declTitle": "声明与确认",
+        "ack.decl": "通过在下方签署，本人正式核实并确认物品清单中所列上述物品即为授权本人接收的确切交付物，并将在交付时检查其状况、数量及对上文所述规格的符合性。",
+        "ack.note": "注：易腐物品按实际交接时的现状接收。",
+        "ack.sigLabel": "授权签名（输入法定全名）", "ack.dateLabel": "确认日期",
+        "ack.check": "本人已阅读并理解上述物品清单与声明，并确认这些是本人的授权交付物。",
+        "submit.note": "为步骤 02 生成与本次会话关联的 KYC 档案参考号。",
+        "submit.btn": "提交 KYC 并继续 →",
+        "conf.proceed": "前往生物识别门户 →", "conf.edit": "编辑 / 再次提交",
+        "footer.window": "72 小时验证期限",
+        "cookie.text": "本门户将档案参考号与语言偏好保存在此设备上，以便刷新后验证会话仍然有效。不使用跟踪 Cookie。",
+        "cookie.decline": "拒绝", "cookie.accept": "全部接受"
+      }
+    };
+
+    let LANG = localStorage.getItem("lang") || "ENG";
+    function t(key) {
+      return (T[LANG] && T[LANG][key]) || T.ENG[key] || key;
+    }
+
+    function applyLang() {
+      document.documentElement.lang = LANG;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (T.ENG[key]) el.textContent = t(key);
+      });
+      document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-ph");
+        if (T.ENG[key]) el.placeholder = t(key);
+      });
+      const badgeText = document.getElementById("status-badge-text");
+      if (badgeText) {
+        badgeText.textContent = t(badgeText.dataset.done === "1" ? "badge.done" : "badge.pending");
+      }
+      setMenuLabel(!drawer.classList.contains("hidden"));
+    }
+
+    document.getElementById("lang-select").addEventListener("change", (e) => {
+      LANG = e.target.value;
+      localStorage.setItem("lang", LANG);
+      applyLang();
+    });
+
+    /* ---------------- files ---------------- */
     function bindFilePreview(inputId, previewId) {
       const input = document.getElementById(inputId);
       const preview = document.getElementById(previewId);
       input.addEventListener("change", () => {
         const file = input.files[0];
-        if (!file) {
-          preview.textContent = "No file selected.";
-          return;
-        }
-        preview.textContent = `${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+        preview.textContent = file ? file.name + " (" + (file.size / 1048576).toFixed(2) + " MB)" : "No file selected.";
       });
     }
-
     bindFilePreview("idDoc", "preview-idDoc");
     bindFilePreview("addressDoc", "preview-addressDoc");
 
-    function runLoadingSimulation(durationMs) {
-      const modal = document.getElementById("loading-modal");
-      const bar = document.getElementById("loading-bar");
-      const items = Array.from(modal.querySelectorAll("[data-step]"));
-      let step = 0;
-
-      const render = () => {
-        items.forEach((el, idx) => {
-          el.style.opacity = idx <= step ? "1" : "0.35";
-        });
-        bar.style.width = `${((step + 1) / items.length) * 100}%`;
-      };
-
-      modal.classList.remove("hidden");
-      render();
-      const interval = setInterval(() => {
-        if (step < items.length - 1) {
-          step += 1;
-          render();
-        }
-      }, durationMs / items.length);
-
-      return () => {
-        clearInterval(interval);
-        modal.classList.add("hidden");
-      };
+    async function sniffType(file) {
+      const b = new Uint8Array(await file.slice(0, 4).arrayBuffer());
+      if (b[0] === 0x25 && b[1] === 0x50 && b[2] === 0x44 && b[3] === 0x46) return "application/pdf";
+      if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "image/jpeg";
+      if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return "image/png";
+      return "";
     }
 
+    async function shrinkImage(file, maxPx, quality) {
+      maxPx = maxPx || 2000;
+      quality = quality || 0.85;
+      if (!file.type.startsWith("image/") || file.size < SHRINK_THRESHOLD) return file;
+      try {
+        const bmp = await createImageBitmap(file);
+        const scale = Math.min(1, maxPx / Math.max(bmp.width, bmp.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(bmp.width * scale);
+        canvas.height = Math.round(bmp.height * scale);
+        canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
+        const blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", quality));
+        if (!blob || blob.size >= file.size) return file;
+        const name = file.name.replace(/\.(png|jpe?g)$/i, "") + ".jpg";
+        return new File([blob], name, { type: "image/jpeg", lastModified: Date.now() });
+      } catch (err) {
+        return file;
+      }
+    }
+
+    async function replaceFileInput(inputId, file) {
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      document.getElementById(inputId).files = dt.files;
+    }
+
+    async function validateFile(inputId, label) {
+      const input = document.getElementById(inputId);
+      const file = input.files[0];
+      if (!file) return label + " is required.";
+      const real = await sniffType(file);
+      if (!real || !ALLOWED_TYPES.includes(real)) return label + " must be a real JPG, PNG, or PDF.";
+      if (file.size > MAX_FILE_BYTES) return label + " exceeds the 4 MB per-file limit.";
+      return "";
+    }
+
+    /* ---------------- errors ---------------- */
     function setError(fieldId, msg) {
-      const el = document.getElementById(`err-${fieldId}`);
+      const el = document.getElementById("err-" + fieldId);
+      const field = document.getElementById(fieldId);
       if (!el) return;
       el.textContent = msg || "";
       el.classList.toggle("hidden", !msg);
+      if (field) {
+        if (msg) field.setAttribute("aria-invalid", "true");
+        else field.removeAttribute("aria-invalid");
+      }
     }
 
     function setBanner(id, msg) {
@@ -550,44 +1053,102 @@
       setBanner("form-submit-error", "");
     }
 
-    function validateFile(inputId, label) {
-      const file = document.getElementById(inputId).files[0];
-      if (!file) return `${label} is required.`;
-      if (!ALLOWED_TYPES.includes(file.type)) return `${label} must be JPG, PNG, or PDF.`;
-      if (file.size > MAX_FILE_BYTES) return `${label} exceeds the 8 MB limit.`;
-      return "";
-    }
-
+    /* ---------------- refs ---------------- */
     function generateKycRef() {
       const bytes = new Uint8Array(4);
       crypto.getRandomValues(bytes);
       const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
-      return `KYC-RUS2026-${hex}`;
+      return "KYC-RUS2026-" + hex;
     }
 
-    function setBadge(html, className) {
+    const BADGE_BASE = "hidden md:inline-flex items-center gap-2 border border-black dark:border-white px-3 py-1 text-[10px] font-bold tracking-[0.18em] uppercase whitespace-nowrap";
+    const BADGE_PENDING_CLASS = BADGE_BASE;
+    const BADGE_DONE_CLASS = BADGE_BASE + " bg-black dark:bg-white text-white dark:text-black";
+
+    function setBadge(done) {
       const badge = document.getElementById("status-badge");
-      badge.innerHTML = html;
-      badge.className = className;
+      badge.className = done ? BADGE_DONE_CLASS : BADGE_PENDING_CLASS;
+      badge.innerHTML =
+        '<span class="w-1.5 h-1.5 rounded-full ' +
+        (done ? "bg-white dark:bg-black" : "bg-black dark:bg-white animate-pulse") +
+        '"></span><span id="status-badge-text" data-i18n="' +
+        (done ? "badge.done" : "badge.pending") +
+        '" data-done="' + (done ? "1" : "0") + '">' +
+        t(done ? "badge.done" : "badge.pending") + "</span>";
     }
 
-    const BADGE_PENDING_CLASS = "hidden md:inline-flex items-center gap-2 border border-black dark:border-white px-3 py-1 text-[10px] font-bold tracking-[0.18em] uppercase whitespace-nowrap";
-    const BADGE_PENDING_HTML = '<span class="w-1.5 h-1.5 rounded-full bg-black dark:bg-white animate-pulse"></span> STEP 01 / 02 &bull; PENDING';
-    const BADGE_DONE_CLASS = "hidden md:inline-flex items-center gap-2 border border-black dark:border-white bg-black dark:bg-white text-white dark:text-black px-3 py-1 text-[10px] font-bold tracking-[0.18em] uppercase whitespace-nowrap";
-    const BADGE_DONE_HTML = '<span class="w-1.5 h-1.5 rounded-full bg-white dark:bg-black"></span> VERIFIED &bull; REDIRECTING';
+    /* ---------------- loading ---------------- */
+    function runLoadingSimulation(durationMs) {
+      const modal = document.getElementById("loading-modal");
+      const bar = document.getElementById("loading-bar");
+      const items = Array.from(modal.querySelectorAll("[data-step]"));
+      let step = 0;
 
+      const render = () => {
+        items.forEach((el, idx) => {
+          el.style.opacity = idx <= step ? "1" : "0.35";
+        });
+        bar.style.width = ((step + 1) / items.length) * 100 + "%";
+      };
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      render();
+      const interval = setInterval(() => {
+        if (step < items.length - 1) {
+          step += 1;
+          render();
+        }
+      }, durationMs / items.length);
+
+      return () => {
+        clearInterval(interval);
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        bar.style.width = "0%";
+        items.forEach((el) => (el.style.opacity = ""));
+      };
+    }
+
+    /* ---------------- signature ---------------- */
+    const fullNameEl = document.getElementById("fullName");
+    const signatureEl = document.getElementById("signature");
+    fullNameEl.addEventListener("input", () => {
+      if (signatureEl.dataset.edited !== "1") signatureEl.value = fullNameEl.value.trim();
+    });
+    signatureEl.addEventListener("input", () => {
+      signatureEl.dataset.edited = signatureEl.value.trim() !== fullNameEl.value.trim() ? "1" : "";
+    });
+
+    function stampAckDate() {
+      document.getElementById("ack-date").textContent = new Date().toISOString().slice(0, 10);
+    }
+    stampAckDate();
+
+    /* ---------------- submit ---------------- */
     document.getElementById("kyc-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       clearAllErrors();
 
       const form = e.currentTarget;
+      const submitBtn = document.getElementById("submit-btn");
+      const submitLabel = submitBtn.innerHTML;
       let valid = true;
       const fail = (id, msg) => {
         setError(id, msg);
         valid = false;
       };
 
-      const fullName = document.getElementById("fullName").value.trim();
+      // compress oversized images first so size checks reflect what will upload
+      for (const id of ["idDoc", "addressDoc"]) {
+        const input = document.getElementById(id);
+        if (input.files[0]) {
+          const shrunk = await shrinkImage(input.files[0]);
+          if (shrunk !== input.files[0]) await replaceFileInput(id, shrunk);
+        }
+      }
+
+      const fullName = fullNameEl.value.trim();
       const dob = document.getElementById("dob").value;
       const nationality = document.getElementById("nationality").value.trim();
       const address = document.getElementById("address").value.trim();
@@ -597,15 +1158,25 @@
       const idNumber = document.getElementById("idNumber").value.trim();
       const idExpiry = document.getElementById("idExpiry").value;
       const confirmRef = document.getElementById("confirmRef").checked;
+      const signature = signatureEl.value.trim();
+      const ackReceipt = document.getElementById("ackReceipt").checked;
 
       if (!fullName) fail("fullName", "Full legal name is required.");
-      if (!dob) fail("dob", "Date of birth is required.");
       if (!nationality) fail("nationality", "Nationality / Country of residence is required.");
       if (!address) fail("address", "Full residential delivery address is required.");
       if (phone.length < 7) fail("phone", "Enter a valid active phone number.");
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail("email", "Enter a valid email address.");
       if (!idType) fail("idType", "Select a government-issued ID type.");
       if (!idNumber) fail("idNumber", "ID number is required.");
+
+      if (!dob) {
+        fail("dob", "Date of birth is required.");
+      } else {
+        const d = new Date(dob + "T00:00:00");
+        const now = new Date();
+        if (d > now) fail("dob", "Date of birth cannot be in the future.");
+        else if (now.getFullYear() - d.getFullYear() > 120) fail("dob", "Check the year of birth.");
+      }
 
       if (!idExpiry) {
         fail("idExpiry", "Expiration date is required.");
@@ -617,34 +1188,40 @@
 
       if (!confirmRef) fail("confirmRef", "You must confirm the consignment reference matches your notice.");
 
-      const idDocErr = validateFile("idDoc", "Photo ID copy");
+      const idDocErr = await validateFile("idDoc", "Photo ID copy");
       if (idDocErr) fail("idDoc", idDocErr);
-      const addressDocErr = validateFile("addressDoc", "Proof of address");
+      const addressDocErr = await validateFile("addressDoc", "Proof of address");
       if (addressDocErr) fail("addressDoc", addressDocErr);
 
       if (!idDocErr && !addressDocErr) {
-        const totalBytes = document.getElementById("idDoc").files[0].size + document.getElementById("addressDoc").files[0].size;
-        if (totalBytes > MAX_TOTAL_UPLOAD_BYTES) {
-          fail("addressDoc", "Combined document size must stay under 7.5 MB.");
+        const total = document.getElementById("idDoc").files[0].size + document.getElementById("addressDoc").files[0].size;
+        if (total > MAX_TOTAL_UPLOAD_BYTES) {
+          const msg = "Combined document size must stay under 6 MB.";
+          fail("idDoc", msg);
+          fail("addressDoc", msg);
         }
       }
 
+      if (!signature) {
+        fail("signature", "Type your full legal name to sign.");
+      } else if (signature.toLowerCase() !== fullName.toLowerCase()) {
+        fail("signature", "Signature must match your full legal name exactly.");
+      }
+
+      if (!ackReceipt) fail("ackReceipt", "Acknowledge the schedule and declaration to proceed.");
+
       if (!valid) {
         setBanner("form-error-banner", "Please review and correct the highlighted fields before continuing.");
+        document.querySelector("[aria-invalid='true']")?.focus();
         return;
       }
 
-      const submitBtn = document.getElementById("submit-btn");
-      const restoreSubmit = () => {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Submit KYC & Proceed →";
-      };
-      let stopLoading = () => {};
       submitBtn.disabled = true;
       submitBtn.textContent = "Submitting KYC dossier...";
 
       let kycRef;
       let timestamp;
+      let stopLoading = () => {};
       try {
         kycRef = generateKycRef();
         timestamp = new Date().toISOString();
@@ -667,40 +1244,81 @@
         } finally {
           clearTimeout(timeoutId);
         }
+        // best-effort handoff so the portal can resolve this reference
+        sessionStorage.setItem("kycRef", kycRef);
+        if (PORTAL_KYC_ENDPOINT) {
+          const payload = {
+            kycRef,
+            submittedAt: timestamp,
+            fullName,
+            idType,
+            idNumber,
+            consignmentRef: "MNF-2026-1222-003 / SEAL-88419-NX",
+            scheduleVersion: "MNF-2026-1222-003/REV-1",
+            declaredValueUSD: "12000.00",
+            lineItemCount: 6,
+            acknowledged: true
+          };
+          const hook = new AbortController();
+          const hookTimeout = setTimeout(() => hook.abort(), 5000);
+          try {
+            await fetch(PORTAL_KYC_ENDPOINT, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+              signal: hook.signal
+            });
+          } catch (hookErr) {
+            console.warn("Handoff endpoint unreachable; falling back to query string only.");
+          } finally {
+            clearTimeout(hookTimeout);
+          }
+        }
+
+        stopLoading();
+        setBadge(true);
+
+        const targetUrl = PORTAL_BASE_URL + "?kycRef=" + encodeURIComponent(kycRef);
+        document.getElementById("conf-kyc-ref").textContent = kycRef;
+        document.getElementById("conf-timestamp").textContent = timestamp;
+        document.getElementById("conf-name").textContent = fullName;
+        document.getElementById("conf-signature").textContent = signature;
+        document.getElementById("conf-url-preview").textContent = "Linked Verification Session: " + targetUrl;
+        document.getElementById("portal-redirect-btn").href = targetUrl;
+
+        document.getElementById("kyc-form-section").classList.add("hidden");
+        document.getElementById("confirmation-section").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        document.getElementById("portal-redirect-btn").focus();
       } catch (err) {
         stopLoading();
         console.error(err);
         setBanner("form-submit-error", "We could not submit your dossier. Check your connection and try again.");
-        restoreSubmit();
-        return;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = submitLabel;
+        applyLang();
       }
-
-      stopLoading();
-      setBadge(BADGE_DONE_HTML, BADGE_DONE_CLASS);
-
-      const targetUrl = `${PORTAL_BASE_URL}?kycRef=${encodeURIComponent(kycRef)}`;
-      document.getElementById("conf-kyc-ref").textContent = kycRef;
-      document.getElementById("conf-timestamp").textContent = timestamp;
-      document.getElementById("conf-name").textContent = fullName;
-      document.getElementById("conf-url-preview").textContent = `Linked Verification Session: ${targetUrl}`;
-      document.getElementById("portal-redirect-btn").href = targetUrl;
-
-      document.getElementById("kyc-form-section").classList.add("hidden");
-      document.getElementById("confirmation-section").classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-
-      restoreSubmit();
     });
 
     function resetForm() {
       document.getElementById("kyc-form").reset();
       document.getElementById("preview-idDoc").textContent = "No file selected.";
       document.getElementById("preview-addressDoc").textContent = "No file selected.";
+      signatureEl.dataset.edited = "";
+      document.getElementById("ack-date").textContent = "—";
+      stampAckDate();
       clearAllErrors();
       document.getElementById("kyc-form-section").classList.remove("hidden");
       document.getElementById("confirmation-section").classList.add("hidden");
-      setBadge(BADGE_PENDING_HTML, BADGE_PENDING_CLASS);
+      setBadge(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      fullNameEl.focus();
     }
+
+    /* ---------------- init ---------------- */
+    document.getElementById("lang-select").value = LANG;
+    applyLang();
   </script>
 </body>
 </html>
