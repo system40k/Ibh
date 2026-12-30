@@ -171,9 +171,11 @@
         id="kyc-form"
         name="kyc"
         method="POST"
+        action="/"
         data-netlify="true"
         data-netlify-honeypot="bot-field"
         enctype="multipart/form-data"
+        accept-charset="UTF-8"
         novalidate
         class="space-y-10"
       >
@@ -1217,6 +1219,8 @@
       }
 
       submitBtn.disabled = true;
+      submitBtn.setAttribute("aria-busy", "true");
+      form.setAttribute("aria-busy", "true");
       submitBtn.textContent = "Submitting KYC dossier...";
 
       let kycRef;
@@ -1237,6 +1241,7 @@
           const response = await fetch("/", {
             method: "POST",
             body: new FormData(form),
+            credentials: "same-origin",
             signal: controller.signal,
           });
           if (!response.ok) throw new Error(`Submission failed with status ${response.status}`);
@@ -1296,6 +1301,8 @@
         setBanner("form-submit-error", "We could not submit your dossier. Check your connection and try again.");
       } finally {
         submitBtn.disabled = false;
+        submitBtn.removeAttribute("aria-busy");
+        form.removeAttribute("aria-busy");
         submitBtn.innerHTML = submitLabel;
         applyLang();
       }
